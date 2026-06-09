@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CORTEX — Agencija za izradu web sajtova. Digitalna rešenja koja ostavljaju trag." />
+  <title>CORTEX | Web Agencija</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== CURSOR ========== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ========== LOADER ========== -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <div class="loader__logo">
+        <span class="loader__logo-text">CORTEX</span>
+        <div class="loader__bar"><div class="loader__bar-fill" id="loaderBar"></div></div>
+        <span class="loader__percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="navbar__logo" aria-label="CORTEX početna">
+        <span class="navbar__logo-dot"></span>
+        <span class="navbar__logo-text">CORTEX</span>
+      </a>
+
+      <ul class="navbar__links" id="navLinks" role="navigation" aria-label="Glavna navigacija">
+        <li><a href="#services" class="navbar__link" data-magnetic>Usluge</a></li>
+        <li><a href="#process" class="navbar__link" data-magnetic>Proces</a></li>
+        <li><a href="#portfolio" class="navbar__link" data-magnetic>Portfolio</a></li>
+        <li><a href="#pricing" class="navbar__link" data-magnetic>Cene</a></li>
+        <li><a href="#contact" class="navbar__link" data-magnetic>Kontakt</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <a href="#contact" class="btn btn--outline navbar__cta" data-magnetic>Počnimo projekat</a>
+        <button class="navbar__burger" id="navBurger" aria-label="Otvori meni" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-menu__links">
+      <li><a href="#services" class="mobile-menu__link">Usluge</a></li>
+      <li><a href="#process" class="mobile-menu__link">Proces</a></li>
+      <li><a href="#portfolio" class="mobile-menu__link">Portfolio</a></li>
+      <li><a href="#pricing" class="mobile-menu__link">Cene</a></li>
+      <li><a href="#contact" class="mobile-menu__link">Kontakt</a></li>
+    </ul>
+    <a href="#contact" class="btn btn--primary mobile-menu__cta">Počnimo projekat</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero" aria-label="Naslovna sekcija">
+    <!-- Three.js galaxy canvas -->
+    <canvas class="hero__canvas" id="galaxyCanvas" aria-hidden="true"></canvas>
+
+    <!-- Ambient glow rings -->
+    <div class="hero__glow hero__glow--1" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="hero__tag">
+        <span class="hero__tag-dot"></span>
+        <span class="hero__tag-text">Web Agencija iz Srbije</span>
+      </div>
+
+      <h1 class="hero__headline">
+        <span class="hero__headline-line" data-reveal>Pravimo sajtove</span>
+        <span class="hero__headline-line hero__headline-accent" data-reveal>
+          koji
+          <span class="typewriter" id="typewriter" aria-live="polite"></span>
+        </span>
+        <span class="hero__headline-line" data-reveal>ostavljaju trag.</span>
+      </h1>
+
+      <p class="hero__sub" data-reveal>
+        Od koncepta do lansiranja — dizajn, animacije, 3D, i performanse
+        koje vaši korisnici nikad neće zaboraviti.
+      </p>
+
+      <div class="hero__actions" data-reveal>
+        <a href="#portfolio" class="btn btn--primary btn--lg">
+          <span>Pogledaj radove</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn--ghost btn--lg">Kontaktiraj nas</a>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span>Skroluj</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats" id="stats" aria-label="Statistike">
+    <div class="container stats__grid">
+      <div class="stats__item" data-stat>
+        <span class="stats__number" data-count="120">0</span>
+        <span class="stats__suffix">+</span>
+        <p class="stats__label">Završenih projekata</p>
+      </div>
+      <div class="stats__divider" aria-hidden="true"></div>
+      <div class="stats__item" data-stat>
+        <span class="stats__number" data-count="98">0</span>
+        <span class="stats__suffix">%</span>
+        <p class="stats__label">Zadovoljnih klijenata</p>
+      </div>
+      <div class="stats__divider" aria-hidden="true"></div>
+      <div class="stats__item" data-stat>
+        <span class="stats__number" data-count="7">0</span>
+        <span class="stats__suffix">+</span>
+        <p class="stats__label">Godina iskustva</p>
+      </div>
+      <div class="stats__divider" aria-hidden="true"></div>
+      <div class="stats__item" data-stat>
+        <span class="stats__number" data-count="24">0</span>
+        <span class="stats__suffix">h</span>
+        <p class="stats__label">Podrška</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Šta radimo</span>
+        <h2 class="section-title" id="services-title">
+          Usluge koje<br /><em>menjaju igru</em>
+        </h2>
+        <p class="section-desc">Svaki projekat tretiramo kao sopstveni — sa strašću, preciznošću i digitalnom vizijom.</p>
+      </div>
+
+      <div class="services__grid">
+
+        <article class="service-card" data-tilt data-reveal>
+          <div class="service-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 20h16M12 14h8M12 26h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="service-card__tag">01</span>
+          <h3 class="service-card__title">Web Dizajn</h3>
+          <p class="service-card__desc">Vizuelni identiteti koji pričaju priču. UI/UX koji vodi korisnika, ne zbunjuje ga.</p>
+          <div class="service-card__arrow" aria-hidden="true">→</div>
+        </article>
+
+        <article class="service-card service-card--featured" data-tilt data-reveal>
+          <div class="service-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M20 6v28M6 20h28M9 9l22 22M31 9L9 31" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="service-card__tag">02</span>
+          <h3 class="service-card__title">3D & Animacije</h3>
+          <p class="service-card__desc">Three.js, WebGL i GSAP animacije koje korisnici ne mogu da zaborave.</p>
+          <div class="service-card__arrow" aria-hidden="true">→</div>
+        </article>
+
+        <article class="service-card" data-tilt data-reveal>
+          <div class="service-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M14 16l4 4-4 4M20 24h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="service-card__tag">03</span>
+          <h3 class="service-card__title">Frontend Dev</h3>
+          <p class="service-card__desc">Čist, brz i pristupačan kod. Performanse koje Google voli, a korisnici cene.</p>
+          <div class="service-card__arrow" aria-hidden="true">→</div>
+        </article>
+
+        <article class="service-card" data-tilt data-reveal>
+          <div class="service-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="14" rx="12" ry="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 14v12c0 3.3 5.4 6 12 6s12-2.7 12-6V14" stroke="currentColor" stroke-width="1.5"/><path d="M8 20c0 3.3 5.4 6 12 6s12-2.7 12-6" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <span class="service-card__tag">04</span>
+          <h3 class="service-card__title">Backend & CMS</h3>
+          <p class="service-card__desc">Robusni backend sistemi, headless CMS integracije i API arhitektura.</p>
+          <div class="service-card__arrow" aria-hidden="true">→</div>
+        </article>
+
+        <article class="service-card" data-tilt data-reveal>
+          <div class="service-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="10" y="4" width="20" height="32" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M16 32h8M17 8h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="service-card__tag">05</span>
+          <h3 class="service-card__title">Mobile First</h3>
+          <p class="service-card__desc">Responzivan dizajn koji izgleda savršeno na svakom uređaju — uvek, bez kompromisa.</p>
+          <div class="service-card__arrow" aria-hidden="true">→</div>
+        </article>
+
+        <article class="service-card" data-tilt data-reveal>
+          <div class="service-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 4l4 8 9 1.3-6.5 6.3 1.5 9L20 24l-8 4.6 1.5-9L7 13.3 16 12z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="service-card__tag">06</span>
+          <h3 class="service-card__title">SEO & Performanse</h3>
+          <p class="service-card__desc">Core Web Vitals optimizacija, SEO arhitektura i analytics koji donose rezultate.</p>
+          <div class="service-card__arrow" aria-hidden="true">→</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESS ========== -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Kako radimo</span>
+        <h2 class="section-title" id="process-title">Naš proces</h2>
+      </div>
+    </div>
+
+    <!-- Horizontal scroll wrapper -->
+    <div class="process__scroll-container" id="processScroll">
+      <div class="process__track" id="processTrack">
+
+        <div class="process__step" data-reveal>
+          <div class="process__step-num" aria-hidden="true">01</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Discovery</h3>
+            <p class="process__step-desc">Upoznajemo vaš biznis, ciljanu publiku i konkurenciju. Postavljamo temelje.</p>
+          </div>
+          <div class="process__step-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <div class="process__step-num" aria-hidden="true">02</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Strategija</h3>
+            <p class="process__step-desc">Definišemo arhitekturu, wireframes i vizuelni identitet koji odgovara brendu.</p>
+          </div>
+          <div class="process__step-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <div class="process__step-num" aria-hidden="true">03</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Dizajn</h3>
+            <p class="process__step-desc">Pixel-perfect UI dizajn sa animacijama, 3D elementima i micro-interakcijama.</p>
+          </div>
+          <div class="process__step-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <div class="process__step-num" aria-hidden="true">04</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Razvoj</h3>
+            <p class="process__step-desc">Čist, optimizovan kod. Integracije, CMS, backend — sve po planu.</p>
+          </div>
+          <div class="process__step-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="process__step" data-reveal>
+          <div class="process__step-num" aria-hidden="true">05</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Lansiranje</h3>
+            <p class="process__step-desc">Testiramo sve, optimizujemo performanse i lansiramo vaš novi digitalni identitet.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PORTFOLIO ========== -->
+  <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Naši radovi</span>
+        <h2 class="section-title" id="portfolio-title">Portfolio</h2>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="portfolio__filters" role="tablist" aria-label="Filter portfolio" data-reveal>
+        <button class="portfolio__filter portfolio__filter--active" role="tab" data-filter="all" aria-selected="true">Svi projekti</button>
+        <button class="portfolio__filter" role="tab" data-filter="web" aria-selected="false">Web sajtovi</button>
+        <button class="portfolio__filter" role="tab" data-filter="ecom" aria-selected="false">E-commerce</button>
+        <button class="portfolio__filter" role="tab" data-filter="3d" aria-selected="false">3D & Animacije</button>
+        <button class="portfolio__filter" role="tab" data-filter="branding" aria-selected="false">Branding</button>
+      </div>
+
+      <!-- Portfolio grid -->
+      <div class="portfolio__grid" id="portfolioGrid">
+
+        <article class="portfolio-card" data-category="web 3d" data-reveal>
+          <div class="portfolio-card__img-wrap">
+            <div class="portfolio-card__img portfolio-card__img--1"></div>
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__view">Pogledaj →</span>
+            </div>
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Nexus Tech Platform</h3>
+            <p class="portfolio-card__meta">Web sajt &bull; 3D &bull; React</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card portfolio-card--wide" data-category="ecom" data-reveal>
+          <div class="portfolio-card__img-wrap">
+            <div class="portfolio-card__img portfolio-card__img--2"></div>
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__view">Pogledaj →</span>
+            </div>
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Aurora Fashion Store</h3>
+            <p class="portfolio-card__meta">E-commerce &bull; Animacije &bull; Shopify</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card" data-category="branding web" data-reveal>
+          <div class="portfolio-card__img-wrap">
+            <div class="portfolio-card__img portfolio-card__img--3"></div>
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__view">Pogledaj →</span>
+            </div>
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Stellar Agency</h3>
+            <p class="portfolio-card__meta">Branding &bull; Web sajt</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card" data-category="3d" data-reveal>
+          <div class="portfolio-card__img-wrap">
+            <div class="portfolio-card__img portfolio-card__img--4"></div>
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__view">Pogledaj →</span>
+            </div>
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Orbit 3D Experience</h3>
+            <p class="portfolio-card__meta">3D &bull; WebGL &bull; Interactive</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card portfolio-card--tall" data-category="web ecom" data-reveal>
+          <div class="portfolio-card__img-wrap">
+            <div class="portfolio-card__img portfolio-card__img--5"></div>
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__view">Pogledaj →</span>
+            </div>
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Vibe Restaurant</h3>
+            <p class="portfolio-card__meta">Web sajt &bull; Rezervacije &bull; Animacije</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card" data-category="branding" data-reveal>
+          <div class="portfolio-card__img-wrap">
+            <div class="portfolio-card__img portfolio-card__img--6"></div>
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__view">Pogledaj →</span>
+            </div>
+          </div>
+          <div class="portfolio-card__info">
+            <h3 class="portfolio-card__title">Lumen Brand Identity</h3>
+            <p class="portfolio-card__meta">Branding &bull; Motion</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TECH STACK ========== -->
+  <section class="techstack" id="techstack" aria-labelledby="techstack-title">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Alati koje koristimo</span>
+        <h2 class="section-title" id="techstack-title">Naš tech stack</h2>
+      </div>
+
+      <div class="techstack__orbit" id="techOrbit" aria-label="Orbitalni prikaz tehnologija" data-reveal>
+        <div class="techstack__center">
+          <span class="techstack__center-text">CORTEX</span>
+        </div>
+        <!-- Orbit rings and items are rendered by JS -->
+        <div class="techstack__ring techstack__ring--1" aria-hidden="true"></div>
+        <div class="techstack__ring techstack__ring--2" aria-hidden="true"></div>
+        <div class="techstack__ring techstack__ring--3" aria-hidden="true"></div>
+      </div>
+
+      <!-- Fallback list for screen readers -->
+      <ul class="techstack__list sr-only">
+        <li>HTML5, CSS3, JavaScript</li>
+        <li>React, Next.js, Vue</li>
+        <li>Three.js, WebGL, GSAP</li>
+        <li>Node.js, Firebase, PostgreSQL</li>
+        <li>Figma, Framer, After Effects</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Šta kažu klijenti</span>
+        <h2 class="section-title" id="testimonials-title">Reči koje<br /><em>greje</em></h2>
+      </div>
+    </div>
+
+    <!-- Infinite marquee -->
+    <div class="testimonials__marquee" aria-hidden="true">
+      <div class="testimonials__track" id="testimonialTrack">
+        <!-- Duplicated for infinite loop -->
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"CORTEX je napravio sajt koji je daleko prevazišao naša očekivanja. Animacije su spektakularne."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">MJ</div>
+            <div>
+              <strong>Marko Jovanović</strong>
+              <span>CEO, TechStart d.o.o.</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"Profesionalnost i kreativnost na najvišem nivou. Preporučujem svakom ko želi ozbiljan web prisustvo."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">AS</div>
+            <div>
+              <strong>Ana Stojanović</strong>
+              <span>Direktorka, Moda Belle</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"Rok isporuke poštovan do dana, komunikacija odlična, rezultat — izuzetan. Sarađujemo i dalje."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">NP</div>
+            <div>
+              <strong>Nikola Petrović</strong>
+              <span>Osnivač, GrowthLab</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"3D efekat na našem sajtu je nešto što kupci odmah primete. Prodaja je porasla za 40% posle rebrendinga."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">IV</div>
+            <div>
+              <strong>Ivana Vasić</strong>
+              <span>Marketing, EcoStore</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"Nisu samo napravili sajt — dali su nam digitalni identitet koji nas izdvaja od svih konkurenata."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">DM</div>
+            <div>
+              <strong>Dragan Milić</strong>
+              <span>Partner, Arch Studio</span>
+            </div>
+          </div>
+        </div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"CORTEX je napravio sajt koji je daleko prevazišao naša očekivanja. Animacije su spektakularne."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">MJ</div>
+            <div>
+              <strong>Marko Jovanović</strong>
+              <span>CEO, TechStart d.o.o.</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"Profesionalnost i kreativnost na najvišem nivou. Preporučujem svakom ko želi ozbiljan web prisustvo."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">AS</div>
+            <div>
+              <strong>Ana Stojanović</strong>
+              <span>Direktorka, Moda Belle</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-card__quote">"Rok isporuke poštovan do dana, komunikacija odlična, rezultat — izuzetan. Sarađujemo i dalje."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">NP</div>
+            <div>
+              <strong>Nikola Petrović</strong>
+              <span>Osnivač, GrowthLab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRICING ========== -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">Investicija</span>
+        <h2 class="section-title" id="pricing-title">Transparentne cene</h2>
+        <p class="section-desc">Bez skrivenih troškova. Biramo zajedno šta vam treba.</p>
+      </div>
+
+      <!-- Toggle -->
+      <div class="pricing__toggle" data-reveal>
+        <span class="pricing__toggle-label pricing__toggle-label--active" id="toggleMonthly">Mesečno</span>
+        <button class="pricing__toggle-btn" id="pricingToggle" role="switch" aria-checked="false" aria-label="Prebaci na godišnje cene">
+          <span class="pricing__toggle-thumb"></span>
+        </button>
+        <span class="pricing__toggle-label" id="toggleYearly">
+          Godišnje
+          <span class="pricing__badge">-20%</span>
+        </span>
+      </div>
+
+      <div class="pricing__grid" data-reveal>
+
+        <div class="pricing-card" data-reveal>
+          <div class="pricing-card__header">
+            <span class="pricing-card__name">Starter</span>
+            <div class="pricing-card__price">
+              <span class="pricing-card__currency">€</span>
+              <span class="pricing-card__amount" data-monthly="30" data-yearly="199">30</span>
+              <span class="pricing-card__period"></span>
+            </div>
+          </div>
+          <ul class="pricing-card__features">
+            <li><span class="pricing-card__check">✓</span> 1 osnovni paket</li>
+            <li><span class="pricing-card__check">✓</span> Responzivan dizajn</li>
+            <li><span class="pricing-card__check">✓</span> Osnovne animacije</li>
+            <li><span class="pricing-card__check">✓</span> Kontakt forma</li>
+            <li class="pricing-card__support" data-support="30" data-support-label="Podrška 30 € mesečno"><span class="pricing-card__check">✓</span> Podrška 30 € mesečno</li>
+            <li class="pricing-card__feature--off"><span>✗</span> Napredni 3D efekti</li>
+            <li class="pricing-card__feature--off"><span>✗</span> CMS panel</li>
+          </ul>
+          <a href="#contact" class="btn btn--outline pricing-card__cta">Počni projekat</a>
+        </div>
+
+        <div class="pricing-card pricing-card--featured" data-reveal>
+          <div class="pricing-card__badge">Najpopularnije</div>
+          <div class="pricing-card__header">
+            <span class="pricing-card__name">Professional</span>
+            <div class="pricing-card__price">
+              <span class="pricing-card__currency">€</span>
+              <span class="pricing-card__amount" data-monthly="40" data-yearly="299">40</span>
+              <span class="pricing-card__period"></span>
+            </div>
+          </div>
+          <ul class="pricing-card__features">
+            <li><span class="pricing-card__check">✓</span> 5 stranica</li>
+            <li><span class="pricing-card__check">✓</span> Napredni dizajn</li>
+            <li><span class="pricing-card__check">✓</span> GSAP animacije</li>
+            <li><span class="pricing-card__check">✓</span> 3D elementi</li>
+            <li><span class="pricing-card__check">✓</span> CMS panel</li>
+            <li><span class="pricing-card__check">✓</span> SEO napredni</li>
+            <li class="pricing-card__support" data-support="40" data-support-label="Podrška 40 € mesečno"><span class="pricing-card__check">✓</span> Podrška 40 € mesečno</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary pricing-card__cta">Počni projekat</a>
+        </div>
+
+        <div class="pricing-card" data-reveal>
+          <div class="pricing-card__header">
+            <span class="pricing-card__name">Enterprise</span>
+            <div class="pricing-card__price">
+              <span class="pricing-card__currency">€</span>
+              <span class="pricing-card__amount" data-monthly="50" data-yearly="450">50</span>
+              <span class="pricing-card__period"></span>
+            </div>
+          </div>
+          <ul class="pricing-card__features">
+            <li><span class="pricing-card__check">✓</span> Neograničene stranice</li>
+            <li><span class="pricing-card__check">✓</span> Potpuni custom razvoj</li>
+            <li><span class="pricing-card__check">✓</span> WebGL / Three.js</li>
+            <li><span class="pricing-card__check">✓</span> Backend & API</li>
+            <li><span class="pricing-card__check">✓</span> E-commerce</li>
+            <li class="pricing-card__support" data-support="50" data-support-label="Podrška 50 € mesečno"><span class="pricing-card__check">✓</span> Podrška 50 € mesečno</li>
+            <li><span class="pricing-card__check">✓</span> Dedicated tim</li>
+          </ul>
+          <a href="#contact" class="btn btn--outline pricing-card__cta">Kontaktiraj nas</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA SECTION ========== -->
+  <section class="cta-section" id="cta" aria-labelledby="cta-title">
+    <canvas class="cta-section__canvas" id="ctaCanvas" aria-hidden="true"></canvas>
+    <div class="cta-section__glow" aria-hidden="true"></div>
+    <div class="container cta-section__content">
+      <h2 class="cta-section__title" id="cta-title" data-reveal>
+        Spreman si da<br /><em>podiješ na sledeći nivo?</em>
+      </h2>
+      <p class="cta-section__sub" data-reveal>Svaki veliki projekat počinje jednim razgovorom. Hajde da ga vodimo.</p>
+      <div class="cta-section__actions" data-reveal>
+        <a href="#contact" class="btn btn--primary btn--xl">
+          Zakažimo razgovor
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3.5 9h11M10 5l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact__inner">
+
+      <div class="contact__left" data-reveal>
+        <span class="section-eyebrow">Kontakt</span>
+        <h2 class="section-title" id="contact-title">Hajde da<br /><em>gradimo zajedno</em></h2>
+        <div class="contact__info">
+          <a href="mailto:hello@cortex.rs" class="contact__link">
+            <span class="contact__link-icon" aria-hidden="true">@</span>
+            hello@cortex.rs
+          </a>
+          <a href="tel:+381641234567" class="contact__link">
+            <span class="contact__link-icon" aria-hidden="true">☎</span>
+            +381 64 123 4567
+          </a>
+          <div class="contact__link">
+            <span class="contact__link-icon" aria-hidden="true">⌖</span>
+            Čačak, Srbija
+          </div>
+        </div>
+        <div class="contact__social">
+          <a href="#" class="contact__social-link" aria-label="Instagram">In</a>
+          <a href="#" class="contact__social-link" aria-label="LinkedIn">Li</a>
+          <a href="#" class="contact__social-link" aria-label="Behance">Be</a>
+          <a href="#" class="contact__social-link" aria-label="GitHub">Gh</a>
+        </div>
+      </div>
+
+      <div class="contact__right" data-reveal>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="contact-form__row">
+            <div class="contact-form__group">
+              <label for="cf-name" class="contact-form__label">Ime i prezime</label>
+              <input type="text" id="cf-name" name="name" class="contact-form__input" placeholder="Marko Marković" required autocomplete="name" />
+            </div>
+            <div class="contact-form__group">
+              <label for="cf-email" class="contact-form__label">Email adresa</label>
+              <input type="email" id="cf-email" name="email" class="contact-form__input" placeholder="hello@firma.rs" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="contact-form__group">
+            <label for="cf-service" class="contact-form__label">Tip projekta</label>
+            <select id="cf-service" name="service" class="contact-form__input contact-form__select">
+              <option value="">Izaberi uslugu...</option>
+              <option value="web">Web sajt</option>
+              <option value="ecom">E-commerce</option>
+              <option value="3d">3D & Animacije</option>
+              <option value="branding">Branding</option>
+              <option value="other">Ostalo</option>
+            </select>
+          </div>
+          <div class="contact-form__group">
+            <label for="cf-message" class="contact-form__label">Poruka</label>
+            <textarea id="cf-message" name="message" class="contact-form__input contact-form__textarea" placeholder="Opišite vaš projekat..." rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full contact-form__submit" id="formSubmit">
+            <span class="contact-form__submit-text">Pošalji poruku</span>
+            <span class="contact-form__submit-loading" aria-hidden="true">Šalje se...</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+
+      <div class="footer__brand">
+        <a href="#hero" class="footer__logo" aria-label="CORTEX početna">
+          <span class="navbar__logo-dot"></span>
+          <span>CORTEX</span>
+        </a>
+        <p class="footer__tagline">Pravimo sajtove koji ostavljaju trag.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Instagram">In</a>
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">Li</a>
+          <a href="#" class="footer__social-link" aria-label="Behance">Be</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__col-title">Usluge</h3>
+        <ul class="footer__links">
+          <li><a href="#services">Web Dizajn</a></li>
+          <li><a href="#services">3D & Animacije</a></li>
+          <li><a href="#services">Frontend Dev</a></li>
+          <li><a href="#services">Backend & CMS</a></li>
+          <li><a href="#services">SEO</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__col-title">Kompanija</h3>
+        <ul class="footer__links">
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#process">Proces</a></li>
+          <li><a href="#pricing">Cene</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__col-title">Newsletter</h3>
+        <p class="footer__newsletter-desc">Primaj savete o web dizajnu i novostima iz industrije.</p>
+        <form class="footer__newsletter" aria-label="Newsletter prijava">
+          <input type="email" placeholder="tvoj@email.com" class="footer__newsletter-input" aria-label="Email adresa za newsletter" />
+          <button type="submit" class="footer__newsletter-btn" aria-label="Prijavi se">→</button>
+        </form>
+      </div>
+
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; <span id="currentYear"></span> CORTEX. Sva prava zadržana.</p>
+        <p>Napravljeno sa 💜 u Srbiji</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS fajlovi -->
+  <script src="particles.js" defer></script>
+  <script src="animations.js" defer></script>
+  <script src="main.js" defer></script>
+
+</body>
+</html>
